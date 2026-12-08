@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>★Shop★</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(145deg, #061a3b, #0b3975);
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin: 0;
+    color: white;
+    text-shadow: 0 0 15px #60a5fa;
+}
+
+header p {
+    color: #c5ddff;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+    padding: 15px;
+}
+
+.tabs {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.tab {
+    flex: 1;
+    padding: 15px;
+    border: 2px solid white;
+    background: #123d78;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: white;
+    color: #123d78;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.section h2 {
+    text-align: center;
+    color: #d5e8ff;
+    margin-bottom: 20px;
+}
+
+.item {
+    background: #ffffff;
+    color: #123d78;
+    padding: 18px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-left: 5px solid #60a5fa;
+}
+
+.item h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.item p {
+    margin: 5px 0 0;
+    color: #55708f;
+    font-size: 13px;
+}
+
+.buy {
+    background: #1763c6;
+    color: white;
+    border: none;
+    padding: 12px 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buy:hover {
+    background: #0b3975;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #b8d7ff;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>★Shop★</h1>
+    <p>¡Bienvenido a nuestra tienda!</p>
+</header>
+
+<div class="container">
+
+    <div class="tabs">
+        <button class="tab active" onclick="showSection('comprar', this)">
+            🛒 Comprar
+        </button>
+
+        <button class="tab" onclick="showSection('donar', this)">
+            💙 Donar
+        </button>
+    </div>
+
+    <div id="comprar" class="section active">
+        <h2>🛍️ Comprar</h2>
+
+        <div class="item">
+            <div>
+                <h3>🛠️ Studio</h3>
+                <p>Compra Studio</p>
+            </div>
+            <button class="buy" onclick="openPass('2113216512')">
+                Comprar
+            </button>
+        </div>
+
+        <div class="item">
+            <div>
+                <h3>🌐 Juego privado</h3>
+                <p>Compra Juego privado</p>
+            </div>
+            <button class="buy" onclick="openPass('2115090470')">
+                Comprar
+            </button>
+        </div>
+
+        <div class="item">
+            <div>
+                <h3>⭐ Roles</h3>
+                <p>Compra un rol</p>
+            </div>
+            <button class="buy" onclick="openPass('2114152515')">
+                Comprar
+            </button>
+        </div>
+
+        <div class="item">
+            <div>
+                <h3>📢 Canales</h3>
+                <p>Compra un canal</p>
+            </div>
+            <button class="buy" onclick="openPass('2114128528')">
+                Comprar
+            </button>
+        </div>
+    </div>
+
+    <div id="donar" class="section">
+        <h2>💙 Donaciones</h2>
+
+        <div class="item">
+            <div>
+                <h3>⚔️ Sword</h3>
+                <p>Apoya nuestra comunidad</p>
+            </div>
+            <button class="buy" onclick="openPass('2088249385')">
+                Donar
+            </button>
+        </div>
+
+        <div class="item">
+            <div>
+                <h3>🎵 Boombox</h3>
+                <p>Apoya nuestra comunidad</p>
+            </div>
+            <button class="buy" onclick="openPass('2087835425')">
+                Donar
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    ★Shop★ | Gracias por visitar nuestra tienda 💙
+</footer>
+
+<script>
+function showSection(section, button) {
+    document.querySelectorAll('.section').forEach(s => {
+        s.classList.remove('active');
+    });
+
+    document.querySelectorAll('.tab').forEach(b => {
+        b.classList.remove('active');
+    });
+
+    document.getElementById(section).classList.add('active');
+    button.classList.add('active');
+}
+
+function openPass(id) {
+    window.open(
+        'https://www.roblox.com/game-pass/' + id,
+        '_blank'
+    );
+}
+</script>
+
+</body>
+  </html>
+          
